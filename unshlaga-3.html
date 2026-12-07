@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-р ангийн уншлага</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf4fb;--card:#ffffff;--ink:#1f2a44;--muted:#5a6684;--accent:#ffc93c;--accent-ink:#1f2a44;--green:#2f9e6b;--line:#c9dcec;--size:26px;--lh:1.9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b2d;--card:#1d2742;--ink:#f2f5ff;--muted:#a9b4d3;--accent:#ffc93c;--accent-ink:#1f2a44;--green:#5fd3a0;--line:#33415f}}
+:root[data-theme="dark"]{--bg:#141b2d;--card:#1d2742;--ink:#f2f5ff;--muted:#a9b4d3;--accent:#ffc93c;--accent-ink:#1f2a44;--green:#5fd3a0;--line:#33415f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(28px,6vw,42px);font-weight:800;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:focus-visible,.btn:focus-visible,summary:focus-visible,.item:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.list{display:grid;gap:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px;font:inherit;color:inherit;cursor:pointer}
+.item:hover{border-color:var(--green)}
+.item b{font-size:20px;font-weight:800;display:block}
+.meta{color:var(--muted);font-size:15px}
+.badge{flex:none;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--line);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.btn{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;padding:8px 16px;border-radius:12px;cursor:pointer}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.spacer{flex:1}
+article{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,36px)}
+article h2{font-size:clamp(26px,5vw,34px);margin:0 0 4px;font-weight:800}
+.text{font-size:var(--size);line-height:var(--lh);max-width:34em;margin:16px 0 0}
+.text p{margin:0 0 .6em}
+.text span.s{border-radius:6px;cursor:pointer;padding:0 2px}
+.text span.s:hover{background:var(--accent);color:var(--accent-ink)}
+.text span.on{background:var(--accent);color:var(--accent-ink)}
+.hint{color:var(--muted);font-size:15px;margin-top:8px}
+.qs{margin-top:28px;border-top:2px dashed var(--line);padding-top:16px}
+.qs h3{margin:0 0 8px;font-size:22px}
+.q{margin:0 0 12px}
+.q p{margin:0 0 4px;font-weight:600}
+details summary{cursor:pointer;color:var(--green);font-weight:800}
+details div{padding:6px 0 0 4px}
+.hidden{display:none}
+@media print{.chips,.bar,.hint,details summary,.noprint{display:none!important}body{background:#fff;color:#000}article{border:0}details div{display:block}details:not([open]) div{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="home">
+    <h1>3-р ангийн уншлага</h1>
+    <p class="sub">Богино, ойлгомжтой эхүүд. Сэдвээ сонгоод уншиж эхэл.</p>
+    <div class="chips" id="chips" role="group" aria-label="Сэдэв"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="reader" class="hidden">
+    <div class="bar noprint">
+      <button class="btn" id="back">← Жагсаалт</button>
+      <span class="spacer"></span>
+      <button class="btn" id="smaller" aria-label="Үсгийг жижигсгэх">А−</button>
+      <button class="btn" id="bigger" aria-label="Үсгийг томруулах">А+</button>
+      <button class="btn" id="spaced" aria-pressed="false">Зайтай мөр</button>
+    </div>
+    <article>
+      <h2 id="title"></h2>
+      <div class="meta" id="info"></div>
+      <div class="text" id="body"></div>
+      <p class="hint">Өгүүлбэр дээр дарж, нэг нэгээр нь тодруулан уншаарай.</p>
+      <div class="qs">
+        <h3>Ойлгосон эсэхээ шалга</h3>
+        <div id="qs"></div>
+      </div>
+    </article>
+  </section>
+</div>
+
+<script>
+var TEXTS=[
+{id:1,theme:"Амьтан",title:"Цагаан гөлөг",body:["Манай гэрт Цагаан гэдэг гөлөг бий. Тэр өглөө бүр хаалганы үүдэнд суугаад намайг хүлээдэг. Сургуулиасаа ирэхэд сүүлээ ингэлзүүлэн угтана.","Би түүнд ус, яс өгч, хамт хашаанд тоглодог. Нэг удаа Цагаан миний бээлийг аваад нуучихсан юм. Бид хоёр тэр өдөр удтал хөгжилтэй тоглосон."],
+ qs:[["Гөлгийн нэр хэн бэ?","Цагаан."],["Гөлөг өглөө бүр хаана сууж байдаг вэ?","Хаалганы үүдэнд."],["Цагаан нэг удаа юу хийсэн бэ?","Миний бээлийг аваад нуусан."]]},
+{id:2,theme:"Байгаль",title:"Хавар ирлээ",body:["Хавар ирлээ. Нар илүү удаан гэрэлтэж, цас хайлж эхэллээ. Мод бүхэн нахиалж, нуга ногоон өвсөөр бүрхэгдэнэ.","Шувууд өмнөд зүгээс буцаж ирээд жиргэнэ. Хөдөөний малчид мал төллүүлэхэд завгүй байна. Хавар бол шинэ амьдралын эхлэл юм."],
+ qs:[["Хавар нар ямар болдог вэ?","Илүү удаан гэрэлтдэг."],["Шувууд хаанаас буцаж ирдэг вэ?","Өмнөд зүгээс."],["Малчид хавар юугаар завгүй байдаг вэ?","Мал төллүүлэхээр."]]},
+{id:3,theme:"Заншил",title:"Цагаан сар",body:["Цагаан сар бол монголчуудын хамгийн баярт өдрүүдийн нэг. Өглөө эрт бид шинэ дээлээ өмсөнө. Өвөө эмээ, аав ээждээ золгож, амар мэндийг нь эрнэ.","Ширээн дээр бууз, ааруул, чихэр амттан дүүрэн байна. Хамаатан садан бие биедээ бэлэг барьж, баяраа хамт тэмдэглэнэ."],
+ qs:[["Цагаан сарын өглөө юу өмсдөг вэ?","Шинэ дээл."],["Хэнд золгодог вэ?","Өвөө, эмээ, аав, ээж болон хамаатан садандаа."],["Ширээн дээр ямар хоол тавьдаг вэ?","Бууз, ааруул, чихэр амттан."]]},
+{id:4,theme:"Найз нөхөд",title:"Жинхэнэ найз",body:["Бямбаа даалгавраа хийхээ мартсан байв. Тэр маш их санаа зовж суулаа. Түүний дэргэд суудаг Сэлэнгэ үүнийг мэдээд «Хамт хийцгээе» гэв.","Тэд завсарлагааны үеэр хамтдаа бодлогоо бодлоо. Багш орж ирэхэд Бямбаагийн даалгавар бэлэн болчихсон байлаа. Бямбаа Сэлэнгэд баярласан сэтгэлээ хэлэв."],
+ qs:[["Бямбаа яагаад санаа зовсон бэ?","Даалгавраа хийхээ мартсан учраас."],["Сэлэнгэ юу гэж хэлсэн бэ?","«Хамт хийцгээе» гэж хэлсэн."],["Та Сэлэнгэ шиг найздаа хэрхэн тусалж болох вэ?","Өөрийн хариулт. Жишээ нь: хамт давтана, хичээлээ ойлгуулна."]]},
+{id:5,theme:"Амьтан",title:"Говийн хөлөг",body:["Монголын говьд хоёр бөхтэй тэмээ амьдардаг. Бөхөнд нь өөх хуримтлагдсан байдаг тул тэмээ хэд хоног ус уухгүй явж чадна.","Тэмээ хүнд ачааг үүрч, говийн элсээр хол замыг туулдаг. Тиймээс түүнийг говийн хөлөг гэж нэрлэдэг. Монголчууд тэмээгээ маш их хайрладаг."],
+ qs:[["Тэмээний бөхөнд юу хуримтлагдсан байдаг вэ?","Өөх."],["Тэмээ яагаад ус уухгүй хэд хоног явж чаддаг вэ?","Бөхөндөө өөх хуримтлуулсан тул."],["Тэмээг яагаад говийн хөлөг гэдэг вэ?","Ачаа үүрч, говиор хол явдаг учраас."]]}
+];
+var theme="Бүгд", size=26, spaced=false;
+var THEMES=["Бүгд"].concat(Array.from(new Set(TEXTS.map(function(t){return t.theme}))));
+var $=function(id){return document.getElementById(id)};
+function words(t){return t.body.join(" ").split(/\s+/).filter(Boolean).length}
+function label(n){return n<55?"Богино":n<80?"Дунд":"Урт"}
+function renderChips(){
+  $("chips").innerHTML="";
+  THEMES.forEach(function(t){
+    var b=document.createElement("button");b.className="chip";b.textContent=t;
+    b.setAttribute("aria-pressed",String(t===theme));
+    b.onclick=function(){theme=t;renderChips();renderList()};
+    $("chips").appendChild(b);
+  });
+}
+function renderList(){
+  $("list").innerHTML="";
+  TEXTS.filter(function(t){return theme==="Бүгд"||t.theme===theme}).forEach(function(t){
+    var n=words(t),b=document.createElement("button");b.className="item";
+    b.innerHTML='<span><b></b><span class="meta"></span></span><span class="badge"></span>';
+    b.querySelector("b").textContent=t.title;
+    b.querySelector(".meta").textContent=t.theme+" · "+n+" үг";
+    b.querySelector(".badge").textContent=label(n);
+    b.onclick=function(){open(t)};
+    $("list").appendChild(b);
+  });
+}
+function open(t){
+  $("home").classList.add("hidden");$("reader").classList.remove("hidden");
+  $("title").textContent=t.title;
+  $("info").textContent=t.theme+" · "+words(t)+" үг";
+  var body=$("body");body.innerHTML="";
+  t.body.forEach(function(par){
+    var p=document.createElement("p");
+    (par.match(/[^.!?]+[.!?]+»?\s*/g)||[par]).forEach(function(s){
+      var sp=document.createElement("span");sp.className="s";sp.textContent=s;
+      sp.onclick=function(){body.querySelectorAll(".on").forEach(function(e){e.classList.remove("on")});sp.classList.add("on")};
+      p.appendChild(sp);
+    });
+    body.appendChild(p);
+  });
+  var q=$("qs");q.innerHTML="";
+  t.qs.forEach(function(x,i){
+    var d=document.createElement("div");d.className="q";
+    d.innerHTML='<p></p><details><summary>Хариу харах</summary><div></div></details>';
+    d.querySelector("p").textContent=(i+1)+". "+x[0];
+    d.querySelector("div").textContent=x[1];
+    q.appendChild(d);
+  });
+  window.scrollTo(0,0);
+}
+function apply(){
+  document.documentElement.style.setProperty("--size",size+"px");
+  document.documentElement.style.setProperty("--lh",spaced?"2.3":"1.9");
+  $("spaced").setAttribute("aria-pressed",String(spaced));
+  $("spaced").style.background=spaced?"var(--accent)":"";
+  $("spaced").style.color=spaced?"var(--accent-ink)":"";
+}
+$("back").onclick=function(){$("reader").classList.add("hidden");$("home").classList.remove("hidden")};
+$("bigger").onclick=function(){size=Math.min(44,size+3);apply()};
+$("smaller").onclick=function(){size=Math.max(18,size-3);apply()};
+$("spaced").onclick=function(){spaced=!spaced;apply()};
+renderChips();renderList();apply();
+</script>
+</body>
+</html>
